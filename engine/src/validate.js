@@ -3,7 +3,8 @@
 // So far the cheap ones: R2–R4, R5 (hiding or relabelling itch's UI, and the External-link badge;
 // covering and moving need the rendered page), R6 (url() beacons and [value] selectors; fake controls
 // need a person), R7–R10 (R10's status and type: checkImports(), with a loader from the caller), R11
-// (only its ad-block part, ROADMAP H8), R12, R14 (outline and animated
+// (only its ad-block part: class names ad blockers hide), R12, R13 (main-page widgets devlog posts
+// reuse, unscoped), R14 (outline and animated
 // properties), R15, R16, R17 (a reduced-motion guard for each moving element, the 5 s limit, nothing
 // left hidden; whether the still page reads well needs the rendered page), R18, R19 (a general focus
 // ring, no outline dropped on focus, and its contrast where the sheet sets both colours), R20 (only its jam part:
@@ -19,7 +20,7 @@ import postcss from 'postcss';
 import safeParser from 'postcss-safe-parser';
 import { measure } from './output.js';
 import MESSAGES from './messages.json' with { type: 'json' };
-import { AD_BLOCKED, EMBED_ANCESTORS, ITCH_UI, KEPT_CLASSES, KEYFRAMES_PREFIX, STRIPPED_ATTRS } from './rules.js';
+import { AD_BLOCKED, EMBED_ANCESTORS, ITCH_UI, KEPT_CLASSES, KEYFRAMES_PREFIX, PAGE_WIDGETS, SHARED_WIDGETS, STRIPPED_ATTRS } from './rules.js';
 
 // The English text of a problem: messages.json[code] with its {{params}} filled in. The web shows the
 // same code in the viewer's language (its locales use the same keys and placeholders).
@@ -34,6 +35,9 @@ const GROUPS = new Set(['media', 'supports', 'container', 'layer', 'starting-sty
 
 const KEYFRAMES = /^(-webkit-)?keyframes$/i;
 const AD_CLASS = new RegExp(`\\.((?:${AD_BLOCKED.join('|')})[\\w-]*)`, 'g');
+const escaped = (list) => list.map((s) => s.replace('.', '\\.')).join('|');
+const SHARED = new RegExp(`(${escaped(SHARED_WIDGETS)})(?![\\w-])`);
+const PAGE_SCOPE = new RegExp(`(${escaped(PAGE_WIDGETS)})(?![\\w-])`);
 const UI = new RegExp(`(${ITCH_UI.map((s) => s.replace('.', '\\.')).join('|')})(?![\\w-])`);
 
 // R5: declarations that hide an element (values lowercased)
@@ -363,6 +367,7 @@ export function itchRules({ page, served = false } = {}) {
       const relative = new Map();
       const adBlocked = new Map();
       const numbered = new Map();
+      const shared = new Map(); // R13: widget → first rule that styles it on every page of the project
       const frozen = new Map();
       const ungated = new Map();
       const hovers = new Map();
@@ -604,6 +609,14 @@ export function itchRules({ page, served = false } = {}) {
             }
           }
 
+          // R13: a project's sheet also styles its devlog posts, which reuse these main-page widgets
+          if (page === 'project') {
+            for (const [, full] of spelled) {
+              const widget = SHARED.exec(plain(full))?.[1];
+              if (widget && !PAGE_SCOPE.test(full)) first(shared, widget, rule);
+            }
+          }
+
           // R11, R12 and R18 collect here and report once per sheet
           for (const sel of rule.selectors) {
             const s = sel.replace(/\s+/g, ' ');
@@ -660,6 +673,9 @@ export function itchRules({ page, served = false } = {}) {
           }
           for (const [name, node] of adBlocked) {
             add('R11', 'warning', 'R11.adblock', { name, names: AD_BLOCKED.slice(0, -1).join(', '), last: AD_BLOCKED.at(-1) }, node, { word: name });
+          }
+          for (const [widget, node] of shared) {
+            add('R13', 'warning', 'R13.posts', { widget }, node, { word: widget });
           }
           for (const [id, node] of numbered) {
             add('R12', 'error', 'R12.numbered', { id }, node, { word: id });

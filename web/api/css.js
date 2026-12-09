@@ -29,7 +29,7 @@ export async function GET(request) {
   if (!rec) return new Response('/* itch-live-css: unknown id */\n', { status: 404, headers });
   let css;
   try {
-    css = build(rec.form, id === process.env.ITCH_OWNER_ID ? { data: { games: await ownerGames() } } : {});
+    css = build(rec.form, id === process.env.ITCH_OWNER_ID ? { data: { games: await ownerGames(store.itchCache) } } : {});
   } catch (err) {
     // itch's data in an unexpected shape: the effects without it beat no CSS at all
     console.error(err.message);

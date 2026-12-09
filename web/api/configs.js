@@ -13,11 +13,12 @@ import * as showcase from '../lib/showcase.js';
 import * as store from '../lib/store.js';
 
 const hash = (key) => createHash('sha256').update(key).digest();
-const exports = (request, id, form, status) => ({
+const exports = (origin, id, form, status) => ({
   bio: bioHtml(form),
-  link: linkLine(`${new URL(request.url).origin}/c/${id}.css`),
+  link: linkLine(`${origin}/c/${id}.css`),
   showcase: status,
 });
+const originOf = (request) => new URL(request.url).origin;
 const notFound = () => json({ error: 'unknown config or wrong edit key' }, 404);
 
 async function owned(request) {
@@ -29,22 +30,28 @@ async function owned(request) {
 }
 
 // PAUSED=1 (Vercel env var, see api/css.js) also stops saving
-const paused = () => process.env.PAUSED && json({ error: 'saving is paused for now' }, 503);
+export const paused = () => process.env.PAUSED && json({ error: 'saving is paused for now' }, 503);
+
+// A new saved config from an untrusted form (also the MCP server's save_config). Throws BadRequest.
+export async function create(origin, raw) {
+  const form = check(raw);
+  let id;
+  do id = randomBytes(6).toString('base64url'); while (await store.get(id));
+  const key = randomBytes(18).toString('base64url');
+  await store.set(id, { form, keyHash: hash(key).toString('base64') });
+  return { id, key, form, ...exports(origin, id, form, await showcase.sync(id, form)) };
+}
 
 export const POST = (request) =>
   handle(async () => {
     if (paused()) return paused();
-    const form = check(await readJson(request));
-    let id;
-    do id = randomBytes(6).toString('base64url'); while (await store.get(id));
-    const key = randomBytes(18).toString('base64url');
-    await store.set(id, { form, keyHash: hash(key).toString('base64') });
-    return json({ id, key, ...exports(request, id, form, await showcase.sync(id, form)) }, 201);
+    const { form, ...made } = await create(originOf(request), await readJson(request));
+    return json(made, 201);
   });
 
 export async function GET(request) {
   const o = await owned(request);
-  return o ? json({ form: o.rec.form, ...exports(request, o.id, o.rec.form, await showcase.statusOf(o.id)) }) : notFound();
+  return o ? json({ form: o.rec.form, ...exports(originOf(request), o.id, o.rec.form, await showcase.statusOf(o.id)) }) : notFound();
 }
 
 export const PUT = (request) =>
@@ -54,5 +61,5 @@ export const PUT = (request) =>
     if (!o) return notFound();
     const form = check(await readJson(request));
     await store.set(o.id, { ...o.rec, form });
-    return json({ ok: true, ...exports(request, o.id, form, await showcase.sync(o.id, form)) });
+    return json({ ok: true, ...exports(originOf(request), o.id, form, await showcase.sync(o.id, form)) });
   });

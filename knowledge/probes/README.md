@@ -10,6 +10,8 @@ Kit v1, 2026-10-14. These tests can only be settled by saving content on an itch
 | `check.js` | Console snippet that reads the page as served and reports every probe | DevTools console, on the saved page |
 | `probe-cap.md` | Procedure and generator for the size caps (profile, project, jam, bio) | — |
 | `results-template.md` | Form for recording a run; library-model predictions are pre-filled | Copy it per run |
+| `random-reload.md` | M14 (2026-12-09): a guarded `random()` rule, reloaded three times in Chromium and Firefox 161+ | The draft project's Custom CSS, appended |
+| `jam.md` | Run 5 (2026-12-09): the jam fields: CSS cap, sanitizer, `@import`, R20 | A draft jam you host |
 | `build.py` | Regenerates `probe-bio.html` and the payload copies inside `check.js` | Run after editing a payload |
 
 **What the payloads load when the page is viewed.** Broken images and stylesheets from `example.com` (reserved for documentation), one public-domain image from `upload.wikimedia.org`, and iframes for YouTube, Vimeo, example.com, pages.github.com and codepen.io. On project pages itch turns third-party iframes into click-to-activate buttons, so nothing loads until you click. Nothing in the kit runs script on the page, submits a form or sends data anywhere. `check.js` makes one GET of the page's own URL.
@@ -90,7 +92,7 @@ The report also has these sections:
 | M11 | Is the editor's own spoiler button markup kept in descriptions and bios? | Use the visual editor's spoiler button on a word, save | `.spoiler[tabindex]` in the served HTML (`probeKit.saveRaw()`) |
 | M12 | Where are alt-text fields for screenshots and banners? | Look through the project edit page | Field locations; `img.screenshot[alt]` in the served page |
 | M13 | Do cross-document view transitions run between profile and project? | Keep `probe.css` (c19) on both pages; navigate between them in Chrome 126+ | Crossfade yes or no |
-| M14 | Does `random()` give a new value per load? | After Chrome 156 ships (2026-10-20), reload the probe page twice and run `check.js` | `css.probes.c28.value` in each run |
+| M14 | Does `random()` give a new value per load? | `random-reload.md` (2026-12-09): a guarded rule, three reloads in Chromium 156+ and in Firefox 161+ | The computed width after each load, per browser |
 | M15 | Does `#wrapper{color-scheme:dark}` change itch's own controls? | Add the rule to the draft project's CSS; view logged in with the OS in dark and in light mode | Computed `background-color` of the comment textarea |
 | M16 | Do the dashboard analytics show browser shares? | Look at the project's analytics | Yes or no, and the top browsers |
 

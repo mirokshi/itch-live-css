@@ -4,7 +4,7 @@ Guidance for Claude Code in this repository.
 
 ## What this project is
 
-**itch-live-css**: knowledge and tooling for customizing itch.io pages (profile, project/game, devlog, jam) with custom CSS, for creators who code and for those who don't. Planned layers (full plan in `ROADMAP.md`, in Spanish):
+**itch-live-css**: knowledge and tooling for customizing itch.io pages (profile, project/game, devlog, jam) with custom CSS, for creators who code and for those who don't. Planned layers:
 
 1. An AI-ready **knowledge base** on itch custom CSS (`knowledge/`). **Done** 2026-10-14; checked with live probes on 2026-10-16 (only jam fields still open).
 2. An open-source **engine** (`engine/`, not published to npm; the web uses it): config → CSS, plugins with option schemas, a validator whose rules map to the knowledge base's R1–R24, two outputs (pasted / served).
@@ -30,8 +30,9 @@ These effects are the first example plugins. Treat that repo as **read-only** fr
 ## Layout
 
 ```
-ROADMAP.md                   product plan (Spanish): findings H1–H16, principles, phases 0–6, risks, decisions
 llms.txt                     llms.txt index for AIs
+AGENTS.md                    (2026-12-09) how an AI agent writes itch CSS with this repo or the MCP server, and how to work on the repo
+skills/itch-custom-css/      (2026-12-09) a Claude Code / Agent Skills skill: load the knowledge, follow §0, validate, measure, paste
 llms-full.txt                GENERATED: main file + all sections (rebuild after edits, see below)
 knowledge/
   itch-custom-css.md         MAIN FILE (~78 KB): rules R1–R24, copy-exact blocks B1–B4, §1–§10 digests,
@@ -51,7 +52,9 @@ engine/                      phase 1, started 2026-10-24: render() (served) and 
                              scroll.js (reveal, stagger, unveil, progress, parallax, zoom, shrink: scroll-driven) and motion.js (entrance,
                              lift, tilt = native random(), pagefade = @view-transition): static, pasted, each an /ideas page and an
                              editor checkbox, listed once as TOGGLES in web/src/ideas.js (2026-11-10), test/mirokshi.js + .css = the owner's profile,
-                             importLine() and measure() (src/output.js), validate() (src/validate.js: R2–R12, R14–R23 so far; R5, R6, R10, R11, R17, R19, R20 (jams), R21 in part)
+                             importLine() and measure() (src/output.js), validate() (src/validate.js: R2–R23 so far; R5, R6, R10, R11, R17, R19, R20 (jams), R21 in part; R13 since 2026-12-09:
+                             shared widgets like .buy_btn unscoped on a project page also hit its devlog posts and /comments;
+                             R1 and R24 are not about the CSS, and what needs the rendered page stays out)
                              = the PostCSS plugin itchRules() over postcss-safe-parser, plus a "syntax" problem from the strict
                              parser; problems carry line/column and a code + params (English text in src/messages.json, the
                              web translates by code); src/rules.js = evidence-backed constants (caps, ad-block
@@ -76,7 +79,11 @@ web/                         the Vercel web app (deployed 2026-10-24; React + Vi
                              src/pages/Editor.jsx = the configurator (CodeMirror 6 editors with the validator's marks,
                              a page-type switch profile | project | devlog | jam saved with the config (plus an "HTML5 game" box, html5, for R20), an itch-like theme panel
                              (rows by data-only="profile project jam" lists, app.css; a jam's generated theme in src/preview.js),
-                             default-theme mocks public/preview*.html, preview-jam.html since 2026-11-24, in a script-less sandboxed iframe); src/export.js =
+                             default-theme mocks public/preview*.html, preview-jam.html since 2026-11-24, in a script-less sandboxed iframe, with a 375 px phone-width toggle); src/Assistant.jsx + src/assistant.js (2026-12-09) = the
+                             bring-your-own-key AI assistant: the browser calls Anthropic or OpenAI straight away with the user's
+                             key (memory, or localStorage if they tick remember), the model answers a config {summary, accent,
+                             effects, css} by JSON schema, its context comes from /api/mcp (rules, page map, effects), the CSS loops
+                             through /api/validate up to 3 rounds, then the user applies it (or undoes it); src/export.js =
                              what to take to itch: the user's CSS minified to paste (profile ≤ 5,120 bytes, game page and devlog
                              always, jam always with a warning past the 20,410 characters known to save), else the @import link (bigger profile CSS, or any per-visit effect); saving is optional
                              when pasting; the effects panel opens only from the ideas pages (/?idea=<key>); docs and privacy (locales/) stay in step with the knowledge base by hand; ideas pages: /ideas and /ideas/<key> (routes/idea.jsx);
@@ -87,9 +94,14 @@ web/                         the Vercel web app (deployed 2026-10-24; React + Vi
                              derives lookup id, auth and AES key from email + password, src/keychain.js; page /claves "Mis claves" (routes/keys.jsx)
                              also keeps the list in localStorage, .txt export/import), css = /c/<id>.css = effects + the user's own CSS (config from memory via
                              store.getCached: re-read once a minute, last copy if Upstash fails; the config in ITCH_OWNER_ID
-                             also gets itch's game data, lib/itch.js with ITCH_API_KEY; Google Fonts @imports inlined as
+                             also gets itch's game data, lib/itch.js with ITCH_API_KEY (stale-while-revalidate since 2026-12-09: 1 h fresh, a visitor
+                             never waits for itch while a copy under 3 h exists, the copy shared through the store as meta:itch;
+                             Vercel Hobby only has daily crons, so watch.yml's hourly request keeps it warm); Google Fonts @imports inlined as
                              @font-face by lib/googlefonts.js; env PAUSED=1 stops serving and saving, BLOCKED_IDS=a,b stops ids),
-                             validate = engine validate() on the editor's CSS + rule titles read from §0, plus engine
+                             mcp = the MCP server (2026-12-09; lib/mcp.js, JSON-RPC over stateless streamable HTTP, CORS open; tools get_rules,
+                             page_map, list_effects, validate_css, measure_css, save_config; bin/mcp.js = the same over stdio,
+                             without save_config; lib/knowledge.js reads §0 and §3 of the main file; tested by test/mcp.test.js),
+                             validate = lib/validate.js problemsFor(), shared with mcp: engine validate() on the editor's CSS + rule titles read from §0, plus engine
                              checkImports() over lib/imports.js (R10: each @import's status and type; https on 443 to
                              public IPs only, checked at connect time, headers only, 4 per call, 3 s, cached 10 min; requests that go
                              out capped at 20 a minute per caller (x-real-ip) and 120 per instance, in memory) and, given the
@@ -111,7 +123,9 @@ service/                     (2026-11-23) template to run your own copy of the s
                              engine/ = engine/src, imports rewritten and checked), pushed by .github/workflows/service-repo.yml
                              (secret SERVICE_REPO_TOKEN) after a smoke test
 .github/workflows/watch.yml  hourly check of the owner's /c/SovP42id.css (200, text/css, < 3 s, effects + itch data + own CSS);
-                             daily smoke check (one GET) that the logged-out profile still has the markup that CSS selects
+                             daily smoke check (one GET) that the logged-out profile still has the markup that CSS selects,
+                             plus (2026-12-09) the owner's game page and its /comments, and itch's own stylesheets (no @layer,
+                             the same 13 @keyframes names, the #361275 focus colour); devlog pages once a post is published
 .claude/launch.json          preview servers: knowledge-tests (8090), knowledge-tests-xorigin (8091), web (3001) and engine-dev (3000)
 ```
 
@@ -128,13 +142,13 @@ service/                     (2026-11-23) template to run your own copy of the s
   { head -7 llms-full.txt; for f in knowledge/itch-custom-css.md knowledge/sections/*.md; do printf '\n---\n<!-- file: %s -->\n\n' "$f"; tr -d '\r' < "$f"; done; } > llms-full.tmp && mv llms-full.tmp llms-full.txt
   ```
 
-  Then update the main file's size in `llms.txt` (~79,700 characters on 2026-11-23, after noting the jam template's clash with R20).
+  Then update the main file's size in `llms.txt` (~80,000 characters on 2026-12-09, after the random() and text-wrap support updates).
 - **Publication hygiene.** This folder will become a public repo.
   - Never store third-party content verbatim: other creators' CSS/HTML, itch's own stylesheets or page exports, cloned code. Raw downloads go to a temp/scratch folder; only analysis, statistics and short original snippets belong here.
   - No personal data, tokens, csrf values or cookies.
   - **Small creators are pseudonymized** (decided and done 2026-10-16): subdomains as `creator-NN` (`crawlprofile.md` uses 01–37; every other file 38–113, one number per creator), their games as `game-NN`, devlog links as `devlog/<id>/<post>`. The private mapping is `raw/pseudonyms-2026-10-16.json` (git-ignored); new names get the next free number and go into it.
   - May be named: itch staff, the owner's pages, jams, well-known studios and tools (the list is the `KEEP` set recorded in the mapping file), and authors cited as sources for itch-CSS guides, themes or tools (e.g. nnda, speakthesky, narehop, gourangadas, hamgarian, comigo, gamesprinter, and their GitHub repos).
-- **Licenses** (added 2026-10-16): `LICENSE` (**MIT**, code anywhere, `knowledge/` included), `knowledge/LICENSE` (official **CC BY 4.0** text, for the knowledge-base content), `THIRD_PARTY_NOTICES.md` (`web_sanitize` test vectors, itch.io names). `README.md` says which files fall under which. Repo docs are in English; `ROADMAP.md` and `decisions/` stay in Spanish.
+- **Licenses** (added 2026-10-16): `LICENSE` (**MIT**, code anywhere, `knowledge/` included), `knowledge/LICENSE` (official **CC BY 4.0** text, for the knowledge-base content), `THIRD_PARTY_NOTICES.md` (`web_sanitize` test vectors, itch.io names). `README.md` says which files fall under which. Repo docs are in English; `decisions/` stays in Spanish.
 - `.gitattributes` sets `* -text`: git never converts line endings, so the CRLF section files and the probe kit stay byte-exact.
 - **Crawling itch.io:**
   - Honour robots.txt (Disallow `/embed/`, `/embed-upload/`, `/search`, `/checkout/`, `/game/download/`, `/bundle/download/`, `/register-for-purchase/`, `/email-feedback/`).
@@ -156,12 +170,12 @@ service/                     (2026-11-23) template to run your own copy of the s
 
 ## Product facts to design around
 
-From the knowledge base; details in ROADMAP §1.
+From the knowledge base.
 
 - **Jams:** `@import` never loads there (the CSS sits inside `style#jam_theme`), so the per-visit service can't work on jams. Jam CSS of up to 20,410 characters is known to save.
 - **Size caps (measured 2026-10-16):** profile CSS ≤ **5,120 UTF-8 bytes** (the error message says characters), comments included, edge whitespace not; over it the save is refused, not truncated. Projects and devlogs have **no CSS cap** (659,742 characters saved; bigger saves fail as a request, "missing token"). Bio ≤ 5,000 characters of submitted HTML. Jam cap still unmeasured (20,410 known to save).
 - **`@import` blocks rendering.** A hanging host blanked a page for more than 330 s. So the pasted CSS must carry the full look, and the service must answer from memory.
-- **Native `random()`:** Chrome/Edge 156+ (verified in Chrome 156 on 2026-10-29: a new value on every load) and Safari 26.2+, about 56% of users and rising; Firefox only in Nightly. Firefox 159 (2026-10-27) shipped scroll-driven animations (documented, no Firefox run). `text-wrap:balance` passed its Baseline *Widely* date (2026-11-13) but web-features and MDN still said Newly when checked on 2026-11-15; support unchanged, re-check with a later web-features release.
+- **Native `random()`:** Chrome/Edge 156+ (verified in Chrome 156 on 2026-10-29: a new value on every load) Firefox 161+ (2026-11-24) and Safari 26.2+, about 76% of users (2026-12-09). Firefox 159 (2026-10-27) shipped scroll-driven animations (documented, no Firefox run). `text-wrap:balance` is Baseline *Widely* since 2026-11-13 (web-features 3.49.0).
 - **Sanitizer:** a class survives only if it starts with lowercase `custom`; whatever follows is kept, so `custom-w-1/2`, `custom-w-[3px]` and `custom:md:flex` survive, while `md:custom-…`, `!custom-…` and `-custom-…` are dropped (verified on a project description, a bio and a devlog post, 2026-10-16). Iframes become click-to-activate placeholders only in project descriptions; bios and devlog posts keep them live. `id`, `data-*`, `aria-*` and `role` are stripped.
 - **Saved CSS as served (project and profile, 2026-10-16):** itch deletes every `</style>` (any case, `</STYLE >` too) and trims leading and trailing whitespace; everything else is served as pasted. Whether this happens at save or at render is unknown. Profiles store LF, projects CRLF.
 - **Logged-out cache:** after a save, visitors keep the old page for about 2.5 minutes (`X-Cache-Status: HIT`, then `EXPIRED`); the owner always sees the new one (`BYPASS`). A `data:` `@import` applies, so CSS can be split without a host.

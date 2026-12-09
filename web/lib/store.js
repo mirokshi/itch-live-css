@@ -111,6 +111,9 @@ export const getBackup = (id) => read(`keys:${id}`);
 export const setBackup = (id, value) => write(`keys:${id}`, value);
 export const delBackup = (id) => remove(`keys:${id}`);
 
+// The owner's itch data (lib/itch.js), shared by every instance: { at, games }.
+export const itchCache = { read: () => read('meta:itch'), write: (value) => write('meta:itch', value) };
+
 // shortcut: one list read and written whole (no locking); fine for a hand-moderated list of a few
 // hundred entries, move to a Redis hash if it grows or saves collide
 export const getShowcase = async () => (await read('meta:showcase')) ?? [];

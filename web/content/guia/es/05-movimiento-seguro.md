@@ -143,7 +143,7 @@ La norma de movimiento reducido de 5.4 no llega a las transiciones de vista, que
 }
 ```
 
-`random()` elige un valor nuevo en cada carga de la página en Chrome y Edge 156 o posterior y en Safari 26.2 o posterior, alrededor del 56 % de los usuarios. Firefox todavía no lo soporta, y esos visitantes ven la versión recta. `@supports (--x: …)` no puede detectar el soporte, así que prueba una propiedad real, como aquí. [S12]
+`random()` elige un valor nuevo en cada carga de la página en Chrome y Edge 156 o posterior, Firefox 161 o posterior y Safari 26.2 o posterior, alrededor del 76 % de los usuarios. Los navegadores más antiguos ven la versión recta. `@supports (--x: …)` no puede detectar el soporte, así que prueba una propiedad real, como aquí. [S12]
 
 ## 5.7 Trampas
 
@@ -178,9 +178,9 @@ De la base de conocimiento de itch-live-css, `knowledge/itch-custom-css.md` §0 
 - **S7** Ola finita sin `from`/`to`; `translate` necesita `inline-block`: verificado · gapfill07-04, s07-n2 T29.
 - **S8** Escalonado con alternativa de `sibling-index()`; valor sencillo primero; sin alternativa a través de propiedades personalizadas: verificado · s07-n1 T3, T4, T13.
 - **S9** `@starting-style` en el primer renderizado: verificado · support-54.
-- **S10** Orden y envoltorios de las animaciones ligadas al desplazamiento: verificado · s07-n1 T15. Firefox 159 y la cifra del 88 %: documentado · support-63.
+- **S10** Orden y envoltorios de las animaciones ligadas al desplazamiento: verificado · s07-n1 T15. Firefox 159: documentado · support-63; la cifra del 90 %: documentado 2026-12-09 · support-65.
 - **S11** `@view-transition` en ambas páginas: verificado · support-21. El envoltorio de movimiento reducido es CSS general, no probado en itch.
-- **S12** `random()` nativo y su soporte: verificado · s07-n1 T5, T6, T22, support-03; verificado 2026-10-29 · support-62; documentado · support-63. `@supports (--x: …)` no detecta nada: verificado · s07-n1 T5–T7.
+- **S12** `random()` nativo y su soporte: verificado · s07-n1 T5, T6, T22, support-03; verificado 2026-10-29 · support-62; documentado · support-63; Firefox 161 y la cifra del 76 %: documentado 2026-12-09 · support-65. `@supports (--x: …)` no detecta nada: verificado · s07-n1 T5–T7.
 - **S13** Animación detenida o la equivocada: verificado · repo-45, localtests-24, itchcss-28.
 - **S14** Coste de `font-weight` en bucle: verificado · gapfill07-06.
 - **S15** Destellos y retirada: documentado · s02-n3; inferido · docs-16.

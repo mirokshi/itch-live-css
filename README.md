@@ -12,7 +12,7 @@ Every non-obvious claim carries a confidence tag and a fact id that leads to its
 - Done on 2026-10-14.
 - Checked against live saves on 2026-10-16: a draft project, a devlog post, the profile, and the size caps. Jam fields are still untested.
 
-Planned on top of it ([ROADMAP.md](ROADMAP.md), in Spanish):
+Planned on top of it:
 - an open-source engine that turns a configuration into CSS;
 - a hosted service for per-visit CSS;
 - a web configurator for people who don't code;
@@ -24,7 +24,7 @@ None of these exist yet.
 
 | You are… | Read |
 |---|---|
-| An AI assistant, or setting one up | [`llms.txt`](llms.txt), then [`knowledge/itch-custom-css.md`](knowledge/itch-custom-css.md) (~79,400 characters): the rules an AI must never break, copy-exact CSS blocks, and a digest of each topic |
+| An AI assistant, or setting one up | [`llms.txt`](llms.txt), then [`knowledge/itch-custom-css.md`](knowledge/itch-custom-css.md) (~80,000 characters): the rules an AI must never break, copy-exact CSS blocks, and a digest of each topic. Agents: [`AGENTS.md`](AGENTS.md), the MCP server at `/api/mcp` and the [skill](skills/itch-custom-css/SKILL.md) |
 | A creator writing CSS | The same main file. Start with §0 (rules) and §0.1 (copy-exact blocks), then the section for your page type |
 | Looking for detail or evidence | [`knowledge/sections/`](knowledge/sections/) (ten files, ~865 KB in total) and [`knowledge/evidence/`](knowledge/evidence/) (logs and scripts per research dimension) |
 | Loading everything at once | [`llms-full.txt`](llms-full.txt): the main file plus all sections in one file (very large) |
@@ -55,7 +55,6 @@ knowledge/
 engine/                     the engine (in progress): config → CSS, pasted or served, a size check and a validator; npm test inside it
 service/                    run your own copy of the per-visit service on your Vercel account; published on its own as
                             mirokshi/itch-live-css-service, the small repo users fork (see its README)
-ROADMAP.md                  product plan (Spanish)
 ```
 
 ## Running the local tests
@@ -94,7 +93,7 @@ Issues and pull requests are welcome, especially new live-probe results, Firefox
 
 ## License
 
-- **Knowledge base** (the Markdown, text, JSON and CSV content under `knowledge/`, plus `llms.txt`, `llms-full.txt` and `ROADMAP.md`): [Creative Commons Attribution 4.0](knowledge/LICENSE). Credit it as "itch-live-css knowledge base by mirokshi, CC BY 4.0", with a link to this repository.
+- **Knowledge base** (the Markdown, text, JSON and CSV content under `knowledge/`, plus `llms.txt` and `llms-full.txt`): [Creative Commons Attribution 4.0](knowledge/LICENSE). Credit it as "itch-live-css knowledge base by mirokshi, CC BY 4.0", with a link to this repository.
 - **Code** (scripts, test pages, probe payloads, fixtures and tools, wherever they are, `knowledge/` included): [MIT](LICENSE).
 - **Third-party material** is listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

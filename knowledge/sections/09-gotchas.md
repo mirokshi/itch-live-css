@@ -998,7 +998,7 @@ Tags read `[confidence · fact-id]`. Evidence was checked on **2026-10-14** unle
 **98. `random()` doesn't work for every visitor.**
 - *Symptom:* per-visit random tilts, hues or star positions work in Chrome and Safari but not in Firefox or older browsers.
 - *Cause:*
-  - As of 2026-10-29 `random()` works in Chrome/Edge 156+ and Safari/iOS 26.2+, about 56% of global users and rising as Chrome updates; Chrome 155 rejected it, and Firefox has it only in Nightly [verified 2026-10-29 · support-62; verified · support-03; documented · support-63, repo-15]. On a project itch stores `random()` unchanged, and Chromium 155 doesn't apply it [verified 2026-10-16 · live-c28].
+  - As of 2026-12-09 `random()` works in Chrome/Edge 156+, Firefox 161+ and Safari/iOS 26.2+, about 76% of global users; Chrome 155 rejected it [verified 2026-10-29 · support-62; verified · support-03; documented · support-63, repo-15; documented 2026-12-09 · support-65]. On a project itch stores `random()` unchanged, and Chromium 155 doesn't apply it [verified 2026-10-16 · live-c28].
   - Safari 26.2–26.4 scoped named values (`random(--k,…)`) per element. Safari 26.5 and Chrome share them globally [verified · support-04, support-56].
   - `random-item()` is enabled in no stable browser [documented · support-05].
 - *Fix:*
@@ -1040,7 +1040,7 @@ Tags read `[confidence · fact-id]`. Evidence was checked on **2026-10-14** unle
 
 **102. A scroll reveal leaves content invisible.**
 - *Symptom:* cards stay at `opacity:0` in browsers without scroll-driven animations.
-- *Cause:* `animation-timeline` works in Chrome 115+ and Safari 26+. Firefox 158 has it only in Nightly, and 159 ships it on 2026-10-27 [documented · support-19].
+- *Cause:* `animation-timeline` works in Chrome 115+ and Safari 26+. Firefox 158 has it only in Nightly; 159 shipped it on 2026-10-27 [documented · support-19, support-63].
 - *Fix:* keep the element's base style as its finished, visible state. Put the reveal inside `@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){…}}` [documented · support-19].
 
 **103. View transitions between your pages don't fire.**

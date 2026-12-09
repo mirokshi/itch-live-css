@@ -143,7 +143,7 @@ The reduced-motion block in 5.4 doesn't reach view transitions, which animate ou
 }
 ```
 
-`random()` picks a new value on each page load in Chrome and Edge 156+ and Safari 26.2+, about 56 % of users. Firefox doesn't support it yet, and those visitors get the straight version. `@supports (--x: …)` can't detect support, so test a real property, as here. [S12]
+`random()` picks a new value on each page load in Chrome and Edge 156+, Firefox 161+ and Safari 26.2+, about 76 % of users. Older browsers get the straight version. `@supports (--x: …)` can't detect support, so test a real property, as here. [S12]
 
 ## 5.7 Pitfalls
 
@@ -178,9 +178,9 @@ From the itch-live-css knowledge base, `knowledge/itch-custom-css.md` §0 (R14, 
 - **S7** Finite wave without `from`/`to`; `translate` needs `inline-block`: verified · gapfill07-04, s07-n2 T29.
 - **S8** Stagger with `sibling-index()` fallback; plain value first; no fallback through custom properties: verified · s07-n1 T3, T4, T13.
 - **S9** `@starting-style` on first render: verified · support-54.
-- **S10** Scroll-driven animation order and wrappers: verified · s07-n1 T15. Firefox 159 and the 88 % figure: documented · support-63.
+- **S10** Scroll-driven animation order and wrappers: verified · s07-n1 T15. Firefox 159: documented · support-63; the 90 % figure: documented 2026-12-09 · support-65.
 - **S11** `@view-transition` on both pages: verified · support-21. The reduced-motion wrapper is general CSS, not tested on itch.
-- **S12** Native `random()` and its support: verified · s07-n1 T5, T6, T22, support-03; verified 2026-10-29 · support-62; documented · support-63. `@supports (--x: …)` detects nothing: verified · s07-n1 T5–T7.
+- **S12** Native `random()` and its support: verified · s07-n1 T5, T6, T22, support-03; verified 2026-10-29 · support-62; documented · support-63; Firefox 161 and the 76 % figure: documented 2026-12-09 · support-65. `@supports (--x: …)` detects nothing: verified · s07-n1 T5–T7.
 - **S13** Animation stops or wrong one runs: verified · repo-45, localtests-24, itchcss-28.
 - **S14** Looping `font-weight` cost: verified · gapfill07-06.
 - **S15** Flashing and delisting: documented · s02-n3; inferred · docs-16.

@@ -340,7 +340,7 @@ Full detail: [sections/06-cascade-and-specificity.md](sections/06-cascade-and-sp
 
 ## 7. JS-free techniques and browser support
 
-Only Chromium was run; Firefox/Safari data is MDN BCD [verified · gapfill07-07]. Re-checked 2026-10-29: Chrome 156.0.8078.49 has `random()` and re-rolls it on every load; the support probe changed only its 9 `random()` rows from Chrome 155 [verified 2026-10-29 · support-62]. Firefox 159 shipped scroll-driven animations on 2026-10-27; `random()` covers about 56 % of global users, scroll-driven animations 88 % [documented · support-63]. Re-checked 2026-11-15: `text-wrap:balance` passed its *Widely* date (2026-11-13) but `web-features` and MDN still label it Newly, with browser support unchanged [documented 2026-11-15 · support-64]. Safari + iOS Safari ≈ 17.9 % of global usage (caniuse, 2026-10-13) [documented · support-02]. On a project page, itch stores `@layer`, `@property`, `@container` (size and style), `@scope`, nesting, `@starting-style`, `@view-transition`, `@counter-style`, `@function`, range media and `sibling-index()` intact, and Chromium 155 applied them all; `random()` was stored but not applied [verified 2026-10-16 · live-c11 to live-c21, live-c28 to live-c30, live-c36].
+Only Chromium was run; Firefox/Safari data is MDN BCD [verified · gapfill07-07]. Re-checked 2026-10-29: Chrome 156.0.8078.49 has `random()` and re-rolls it on every load; the support probe changed only its 9 `random()` rows from Chrome 155 [verified 2026-10-29 · support-62]. Firefox 159 shipped scroll-driven animations on 2026-10-27 [documented · support-63]. Re-checked 2026-12-09: Firefox 161 (2026-11-24) ships `random()`, so Chrome/Edge 156+, Firefox 161+ and Safari 26.2+ all have it, about 76 % of global users; scroll-driven animations about 90 % [documented 2026-12-09 · support-65]. `text-wrap:balance` is Baseline *Widely* since 2026-11-13 (web-features 3.49.0) [documented 2026-12-09 · support-66]. Safari + iOS Safari ≈ 17.9 % of global usage (caniuse, 2026-10-13) [documented · support-02]. On a project page, itch stores `@layer`, `@property`, `@container` (size and style), `@scope`, nesting, `@starting-style`, `@view-transition`, `@counter-style`, `@function`, range media and `sibling-index()` intact, and Chromium 155 applied them all; `random()` was stored but not applied [verified 2026-10-16 · live-c11 to live-c21, live-c28 to live-c30, live-c36].
 
 **Fallbacks** (Chrome 155)
 - Plain value first, modern value second, in one rule: only the unsupported one drops [verified · s07-n1 T3]. Never fall back through a custom property: `--r:random(…);width:28px;width:var(--r)` computes `auto` [verified · s07-n1 T4].
@@ -480,9 +480,9 @@ The research never logged in. The [probe kit](probes/README.md) settles 115 open
 
 | # | Unknown (affects) | How to settle |
 |---|---|---|
-| 1 | Jam cap (20,410 known, 20,480?) and its unit; the bio cap's unit for non-ASCII text. Settled on 2026-10-16: profile 5,120 bytes, refused not truncated, comments count, edge whitespace doesn't; project no CSS cap; bio 5,000 characters of submitted HTML (R7) | [probes/probe-cap.md](probes/probe-cap.md), part C (account) |
-| 2 | The sanitizer on jam descriptions, and the bio probes outside the 33-probe bio set. Settled on 2026-10-16 for project descriptions (escape vs strip, attributes, the inline-style list, the `custom` prefix, class tokens with `/`, `[ ]` or `:`), for bios and for devlog posts (same results; their iframes stay live) (§5, §8) | [probe-description.html](probes/probe-description.html), [probe-bio.html](probes/probe-bio.html) (account) |
-| 3 | `</style>` deletion and leading-whitespace trimming on jams. Settled for projects and profiles on 2026-10-16: both happen (R8, §1) | [probes/probe.css](probes/probe.css), Run 3 (account) |
+| 1 | Jam cap (20,410 known, 20,480?) and its unit; the bio cap's unit for non-ASCII text. Settled on 2026-10-16: profile 5,120 bytes, refused not truncated, comments count, edge whitespace doesn't; project no CSS cap; bio 5,000 characters of submitted HTML (R7) | [probes/probe-cap.md](probes/probe-cap.md), part C; Run 5 in [probes/jam.md](probes/jam.md) (account) |
+| 2 | The sanitizer on jam descriptions, and the bio probes outside the 33-probe bio set. Settled on 2026-10-16 for project descriptions (escape vs strip, attributes, the inline-style list, the `custom` prefix, class tokens with `/`, `[ ]` or `:`), for bios and for devlog posts (same results; their iframes stay live) (§5, §8) | [probe-description.html](probes/probe-description.html), [probe-bio.html](probes/probe-bio.html); jams: Run 5 in [probes/jam.md](probes/jam.md) (account) |
+| 3 | `</style>` deletion and leading-whitespace trimming on jams. Settled for projects and profiles on 2026-10-16: both happen (R8, §1) | [probes/probe.css](probes/probe.css), Run 5 in [probes/jam.md](probes/jam.md) (account) |
 | 4 | Do the starter templates survive saving byte for byte? (§10) | Paste, `curl` logged out, diff `style#custom_css` (account) |
 | 5 | What real screen readers say for letter-split headings, alt-silenced generated text, transparent markers, spoilers (§7, §10) | NVDA Speech Viewer on [sr-probe.html](evidence/gapfill-s10-tools/sr-probe.html), [s10-letters.html](evidence/s10-tools/s10-letters.html) |
 | 6 | B2, `:has()` card rings, inset offsets and maximized frames in Firefox, Safari, iOS | Pages from `evidence/gapfill-s04-tools/build_pages.py` |
@@ -490,7 +490,7 @@ The research never logged in. The [probe kit](probes/README.md) settles 115 open
 | 8 | `perspective`, `contain`, `content-visibility`, individual transforms on embed ancestors (R22) | Variants in `evidence/gapfill-s04-tools/maximize_r.mjs` |
 | 9 | B2 on logged-in-only controls (comment textarea, owner bars) | Logged-in visitor, devtools override, no posting (account) |
 | 10 | Why Brave Shields blocked a vercel.app import (R10) | Brave defaults against several hosts |
-| 11 | `random()` in Chrome 156, scroll-driven animations in Firefox 159 (§7). Settled on 2026-10-29: Chrome 156 runs `random()` (support-62); Firefox 159 shipped scroll timelines, documented only (support-63). Still open: a live itch page re-rolling per load, and a Firefox run | A guarded `random()` rule on a scratch itch page, reloaded twice; the probes in Firefox 159 |
+| 11 | `random()` in Chrome 156, scroll-driven animations in Firefox 159 (§7). Settled on 2026-10-29: Chrome 156 runs `random()` (support-62); Firefox 159 shipped scroll timelines and Firefox 161 `random()`, documented only (support-63, support-65). Still open: a live itch page re-rolling per load, and a Firefox run | A guarded `random()` rule on a scratch itch page, reloaded twice, in Chrome and Firefox 161+ (kit: `knowledge/probes/random-reload.md`) |
 | 12 | Does `#wrapper .game_frame:not(.maximized){width:100%!important;height:auto!important;aspect-ratio:…}` render well with itch's JS: auto-load, click-to-launch and fullscreen-start frames, and embeds wider than 920 px whose `#inner_column` width the JS pins (§6) | Live render of an HTML5 page with the rule injected, as in `evidence/gapfill-s04-tools/maximize.mjs`, at 1280/1000/600 px |
 
 ## Appendix: Evidence index
@@ -4281,9 +4281,9 @@ How to read it:
 - Related sections: 02 §2.7 (P8: motion and WCAG 2.2.2), 05 (HTML sanitizer), 06 (cascade and `@import` order), 08 (external CSS, fonts and per-visit services in depth), 10 (testing and accessibility).
 
 > **Time-bound facts: re-checked 2026-10-29** (dates first listed 2026-10-14 **[documented · gapfill07-08]**):
-> - `random()`: Chrome 156 (2026-10-20) has it. In Chrome 156.0.8078.49 both probes gave what the Chrome 155 flag build gave, and a new value on every load **[verified 2026-10-29 · support-62]**. Chromium 156+ and Safari 26.2+ have it; Firefox only in Nightly **[documented · support-63]** (§7.4, §7.14).
+> - `random()`: Chrome 156 (2026-10-20) has it. In Chrome 156.0.8078.49 both probes gave what the Chrome 155 flag build gave, and a new value on every load **[verified 2026-10-29 · support-62]**. Chromium 156+ and Safari 26.2+ have it **[documented · support-63]**, and Firefox since **161** (2026-11-24) **[documented 2026-12-09 · support-65]** (§7.4, §7.14).
 > - Scroll-driven animations: Firefox 159 shipped them on **2026-10-27** **[documented · support-63]**; not run in Firefox, which the test machine lacks (§7.4, §7.7).
-> - `text-wrap:balance`: its *Widely* date (**2026-11-13**, 30 months after Newly 2024-05-13) has passed, but on 2026-11-15 `web-features` (via the webstatus.dev API) and MDN still say **Newly**, with no `high_date`; browser support is unchanged **[documented 2026-11-15 · support-64]**. Re-check with a later `web-features` release (§7.4).
+> - `text-wrap:balance`: Baseline *Widely* since **2026-11-13** (30 months after Newly 2024-05-13). On 2026-11-15 the label still said Newly **[documented 2026-11-15 · support-64]**; `web-features` 3.49.0 says Widely, support unchanged **[documented 2026-12-09 · support-66]** (§7.4).
 > - Edge 156 on 2026-10-22; caniuse usage shares (2026-10-13 data) drift monthly.
 > - itch's own grid script and stylesheets (§7.13) were last checked on 2026-10-14, with asset stamp `?1791985261`. That stamp changed at least three times that day, so re-test the grid rules after any visible itch redesign.
 
@@ -4427,7 +4427,7 @@ Notes:
 | `transition-behavior: allow-discrete` | Newly (2024-08-06) | 117 | 129 | 17.4 | 93.1 % | – | all **[documented · support-24]** |
 | Transitioning `display` itself | not Baseline | 117 | no | 18 | – | instant toggle | all **[documented · support-24]** |
 | `interpolate-size` / `calc-size()` | no | 129 | no | no | 71.7 % | snaps open | Cr **[verified · support-25]** · FF/Sa **[documented · support-25]** |
-| Scroll-driven animations | no | 115 | **159** (2026-10-27) | 26 | 88.2 % | base = final state + `@supports` | Cr **[verified · s07-n1 T15, support-62]**; versions **[documented · support-19, support-63]** |
+| Scroll-driven animations | no | 115 | **159** (2026-10-27) | 26 | 90.1 % (2026-12-09) | base = final state + `@supports` | Cr **[verified · s07-n1 T15, support-62]**; versions **[documented · support-19, support-63, support-65]** |
 | Cross-document `@view-transition` | no | 126 | no | 18.2 | 87.8 % | plain navigation | Cr **[verified · support-21]** · FF/Sa **[documented · support-21]** |
 | Same-document view transitions | Newly (2025-10-14) | 111 | 144 | 18 | – | need JS, so useless on itch | all **[documented · support-22]** |
 | `view-transition-name: match-element` | – | 137 | 144 | 18.4 | 86.8 % | same-document only | all **[documented · support-22]** |
@@ -4448,7 +4448,7 @@ Notes:
 | Typed `attr(data-x type(<length>))` | no | 133 | 155 | Technology Preview only | 73.0 % | unusable with user HTML: `data-*` is stripped | Cr **[verified · support-38]** · FF/Sa **[documented · support-38]**; `data-*` stripped **[observed · s07-n7]** |
 | `if()` | no | 137 | no | no | 68.9 % | plain declaration first | Cr **[verified · support-09]** · FF/Sa **[documented · support-09]** |
 | `@function` | no | 139 | no | Technology Preview | 68.7 % | don't use | Cr **[verified · support-39]** · FF/Sa **[documented · support-39]** |
-| `random()` | no | **156** (2026-10-20) | Nightly only | 26.2 | 56.0 % (2026-10-29, rising as Chrome updates) | constant first, or `@supports` | Cr **[verified 2026-10-29 · support-62]** · FF/Sa **[documented · support-03, support-63, repo-15]** |
+| `random()` | no | **156** (2026-10-20) | **161** (2026-11-24) | 26.2 | 76.3 % (2026-12-09) | constant first, or `@supports` | Cr **[verified 2026-10-29 · support-62]** · FF/Sa **[documented · support-03, support-63, support-65, repo-15]** |
 | `random-item()` | – | no | no | flag off in 27 | 0 | don't use | all **[documented · support-05]** |
 | `@custom-media`, `@mixin`/`@apply` | no | no | pref off | no | 0 | write the query out | Cr **[verified · support-49]** · FF/Sa **[documented · support-49]** |
 
@@ -4458,7 +4458,7 @@ Notes:
 |---|---|---|---|---|---|---|---|
 | `backdrop-filter` | Newly (2024-09-16) | 76 | 103 | 18 (9–17 need `-webkit-`) | 94.9 % | a readable translucent background | Cr **[verified · support-31, a11y-42, localtests-47]** · FF/Sa **[documented · support-31]** |
 | `overflow: clip` | Widely (2025-03-12) | 90 | 81 | 16 | 96.2 % | – | Cr **[verified · localtests-29]**; versions **[documented · s07-n5]** |
-| `text-wrap: balance` | Newly (2024-05-13; *Widely* due 2026-11-13, still Newly on 2026-11-15) | 114 | 121 | 17.5 | 93.6 % | normal wrapping | Cr **[verified · support-27]** · FF/Sa **[documented · support-27]** · status re-checked **[documented 2026-11-15 · support-64]** |
+| `text-wrap: balance` | Widely (2026-11-13) | 114 | 121 | 17.5 | 93.9 % (2026-12-09) | normal wrapping | Cr **[verified · support-27]** · FF/Sa **[documented · support-27]** · status **[documented 2026-12-09 · support-66]** |
 | `text-wrap: pretty` | no | 117 | no | 26 | 87.6 % | normal wrapping | Cr **[verified · support-27]** · FF/Sa **[documented · support-27]** |
 | `shape()` in `clip-path` | Newly (2026-02-24) | 135 | 148 | 18.4 | 88.8 % | `polygon()` first | all **[documented · support-43]** |
 | `corner-shape` | no | 139 | Nightly | Technology Preview | 68.7 % | plain `border-radius` | Cr **[verified · support-44]** · FF/Sa **[documented · support-44]** |
@@ -4764,7 +4764,7 @@ itch runs no JS, so "different on every visit" has two routes: native CSS `rando
 
 #### Native `random()`: Chrome 156+ and Safari 26.2+
 
-- **Support (re-checked 2026-10-29):** Chrome/Edge 156+ (stable 2026-10-20) and Safari/iOS 26.2+, about 56 % of global users and rising as Chrome updates; Firefox Nightly only **[verified 2026-10-29 · support-62; documented · support-63, repo-15]**. Chrome 155 rejected it and its flag build accepted it **[verified · support-03]**. A `random()` declaration saved on a project was stored unchanged and not applied in Brave 155 (Chromium 155) **[verified 2026-10-16 · live-c28]**. A guarded `random()` in the pasted CSS now covers Chromium 156+ and Safari 26.2+; Firefox and older browsers still get the constant **[documented · repo-15]**.
+- **Support (re-checked 2026-12-09):** Chrome/Edge 156+ (stable 2026-10-20), Firefox 161+ (2026-11-24) and Safari/iOS 26.2+, about 76 % of global users **[verified 2026-10-29 · support-62; documented · support-63, repo-15; documented 2026-12-09 · support-65]**. Chrome 155 rejected it and its flag build accepted it **[verified · support-03]**. A `random()` declaration saved on a project was stored unchanged and not applied in Brave 155 (Chromium 155) **[verified 2026-10-16 · live-c28]**. A guarded `random()` in the pasted CSS now covers Chromium 156+, Firefox 161+ and Safari 26.2+; older browsers still get the constant **[documented · repo-15, support-65]**.
 - **Semantics,** tested in the Chrome 155 flag build and unchanged in Chrome 156 stable **[verified 2026-10-29 · support-62]**:
   - A value is rolled **once per element and property** when style is first computed, and it does **not** re-roll on later restyles **[verified · support-04]**.
   - Unnamed `random()` calls are independent per element and per property **[verified · support-56]**.
@@ -4889,7 +4889,7 @@ What to take from it:
 
 - **Run the probes in Firefox and Safari.** Open `knowledge/evidence/support-probe.html` (139 rows) and `knowledge/evidence/sec07-tools/sec07-probe.html` plus `sec07-probe2.html` (the fallback patterns of this section). That is the cheapest way to turn the *documented* columns above into *verified* ones **[verified · s07-n1, s07-n2]**.
   - Without a Mac or a Firefox install, Playwright's engines are the next best thing: `npx playwright install firefox webkit`, then load the same files in `firefox.launch()` and `webkit.launch()`. Tag those results "verified (Playwright WebKit)": Playwright's WebKit build is not Safari, and iOS-only behaviour such as `background-attachment:fixed` or `dvh` needs a real iPhone. On the test machine this was not done; its Playwright cache holds only Chromium 1217 **[verified · gapfill07-07]**.
-- **Re-check dated items.** Done on 2026-10-29 for Chrome 156 (`random()`, run) and Firefox 159 (scroll-driven animations, documented only) **[verified 2026-10-29 · support-62; documented · support-63]**. Done again on 2026-11-15 for `text-wrap:balance`: the *Widely* date passed and the label did **not** change, because the status word ships with a `web-features` release **[documented 2026-11-15 · support-64]**; re-check with a later one. Re-run the two probes and re-fetch BCD, web-features and caniuse before editing §7.4 **[documented · gapfill07-08]**.
+- **Re-check dated items.** Done on 2026-10-29 for Chrome 156 (`random()`, run) and Firefox 159 (scroll-driven animations, documented only) **[verified 2026-10-29 · support-62; documented · support-63]**. Done again on 2026-11-15 for `text-wrap:balance`: the *Widely* date passed and the label did **not** change, because the status word ships with a `web-features` release **[documented 2026-11-15 · support-64]**. Done on 2026-12-09: `random()` in Firefox 161 and `text-wrap:balance` Widely in web-features 3.49.0 **[documented 2026-12-09 · support-65, support-66]**. Re-run the two probes and re-fetch BCD, web-features and caniuse before editing §7.4 **[documented · gapfill07-08]**.
 - **Render live pages with itch's JS running** when a rule touches game grids. Harnesses that strip `<script>` miss the runtime grid sizer and show rules working that do nothing live (§7.13). `gapfill07-tools/livegrid.mjs` loads a live page, swaps test rules into `style#custom_css` (or appends them to `style#jam_theme`), and reads the grids at several widths for about 1 document GET per page **[verified · gapfill07-01]**.
 - **Measure cost, not just looks,** for any always-running effect: CPU throttling ×4 with Moto-G-class emulation, then frames, long frames and layout time per second (§7.17, `gapfill07-tools/perf.mjs`) **[verified · gapfill07-06]**.
 - **Community iteration workflow** **[community · community-43]**:
@@ -6701,7 +6701,7 @@ Tags read `[confidence · fact-id]`. Evidence was checked on **2026-10-14** unle
 **98. `random()` doesn't work for every visitor.**
 - *Symptom:* per-visit random tilts, hues or star positions work in Chrome and Safari but not in Firefox or older browsers.
 - *Cause:*
-  - As of 2026-10-29 `random()` works in Chrome/Edge 156+ and Safari/iOS 26.2+, about 56% of global users and rising as Chrome updates; Chrome 155 rejected it, and Firefox has it only in Nightly [verified 2026-10-29 · support-62; verified · support-03; documented · support-63, repo-15]. On a project itch stores `random()` unchanged, and Chromium 155 doesn't apply it [verified 2026-10-16 · live-c28].
+  - As of 2026-12-09 `random()` works in Chrome/Edge 156+, Firefox 161+ and Safari/iOS 26.2+, about 76% of global users; Chrome 155 rejected it [verified 2026-10-29 · support-62; verified · support-03; documented · support-63, repo-15; documented 2026-12-09 · support-65]. On a project itch stores `random()` unchanged, and Chromium 155 doesn't apply it [verified 2026-10-16 · live-c28].
   - Safari 26.2–26.4 scoped named values (`random(--k,…)`) per element. Safari 26.5 and Chrome share them globally [verified · support-04, support-56].
   - `random-item()` is enabled in no stable browser [documented · support-05].
 - *Fix:*
@@ -6743,7 +6743,7 @@ Tags read `[confidence · fact-id]`. Evidence was checked on **2026-10-14** unle
 
 **102. A scroll reveal leaves content invisible.**
 - *Symptom:* cards stay at `opacity:0` in browsers without scroll-driven animations.
-- *Cause:* `animation-timeline` works in Chrome 115+ and Safari 26+. Firefox 158 has it only in Nightly, and 159 ships it on 2026-10-27 [documented · support-19].
+- *Cause:* `animation-timeline` works in Chrome 115+ and Safari 26+. Firefox 158 has it only in Nightly; 159 shipped it on 2026-10-27 [documented · support-19, support-63].
 - *Fix:* keep the element's base style as its finished, visible state. Put the reveal inside `@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){…}}` [documented · support-19].
 
 **103. View transitions between your pages don't fire.**

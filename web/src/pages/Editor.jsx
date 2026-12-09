@@ -23,6 +23,8 @@ import { IDEA_PAGES, TOGGLES } from '../ideas.js';
 import * as keychain from '../keychain.js';
 import { applyTheme, itchSanitize, PAGES, THEME_COLOURS, THEME_DEFAULTS } from '../preview.js';
 import { ThemePanel } from '../ThemePanel.jsx';
+import { Assistant } from '../Assistant.jsx';
+import { CHOOSABLE } from '../assistant.js';
 
 // the first texts of the effects are the user's to change, so they don't follow later language switches
 const ideasDefaults = (t) => ({
@@ -108,6 +110,7 @@ export function Editor() {
   const [images, setImages] = useState({ bg: '', banner: '' });
   const [ideasOpen, setIdeasOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(true);
+  const [narrow, setNarrow] = useState(false); // the preview at a phone's width (R24: check 320/375 px)
   const [saved, setSaved] = useState(null); // { id, key }
   const [exported, setExported] = useState(null); // the last save's { bio, link, showcase }
   const [status, setStatus] = useState(null); // { id, params }: a text of locales/
@@ -139,6 +142,17 @@ export function Editor() {
     showcase: showcase.on ? { url: showcase.url.trim(), name: showcase.name } : null,
   };
   const out = exportFor(config);
+  // the assistant's answer into the editor: accent, effects (its list replaces the current one) and CSS; → undo
+  const applyAssistant = (answer) => {
+    const before = { ideas, css };
+    setIdeas((i) => ({ ...i, accent: answer.accent, ...Object.fromEntries(CHOOSABLE.map((k) => [IDEA_FIELDS[k], answer.effects.includes(k)])) }));
+    setCss(answer.css);
+    if (answer.effects.length) setIdeasOpen(true);
+    return () => {
+      setIdeas(before.ideas);
+      setCss(before.css);
+    };
+  };
   const num = (n) => n.toLocaleString(i18n.language);
   // the validator's problems in the viewer's language: rule titles and messages by id
   const shownLint = useMemo(() => lint?.problems
@@ -387,6 +401,11 @@ export function Editor() {
             <CodeEditor lang="html" label={t(`pages.${page}.html`)} value={html} onChange={setHtml} viewRef={views.html} />
           </Section>
 
+          <Section title={t('assistant.title')}>
+            <Assistant page={page} css={css} html={html} accent={ideas.accent}
+              effects={CHOOSABLE.filter((k) => config[k])} apply={applyAssistant} />
+          </Section>
+
           {/* nothing to take to itch yet (no CSS, no effects): no card */}
           {(out.mode === 'import' || out.css) && (
           <Card className="mt-6" aria-live="polite">
@@ -468,7 +487,10 @@ export function Editor() {
                 {t('editor.themeOpen')}
               </Button>
               {/* no allow-scripts: nothing pasted into the preview can run; allow-same-origin lets this page fill it */}
-              <div className="relative flex min-h-0 min-w-0 flex-1">
+              <Button type="button" variant="outline" size="sm" className="absolute top-2.5 right-2.5 z-10" aria-pressed={narrow} onClick={() => setNarrow((n) => !n)}>
+                {t(narrow ? 'editor.wide' : 'editor.narrow')}
+              </Button>
+              <div className={`relative flex min-h-0 min-w-0 flex-1${narrow ? ' is-narrow' : ''}`}>
                 <iframe ref={frame} src={PAGES[page].file} title={t(`pages.${page}.title`)} sandbox="allow-same-origin" onLoad={() => refreshEffects(0)} />
                 {/* a page-shaped skeleton over the preview, only while the preview itself (re)loads */}
                 <div className="loading absolute inset-0 space-y-4 bg-white p-6" aria-hidden="true">

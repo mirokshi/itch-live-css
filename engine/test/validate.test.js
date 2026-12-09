@@ -93,7 +93,7 @@ test("R5: never hide or relabel itch's UI; restyling it is fine", () => {
     '#wrapper .price_value{font-size:0}',
     '#wrapper .more_information_toggle{transform:scale(0,1)}',
     '#wrapper .embed_preload{clip-path:inset(50%)}',
-    '#wrapper .buy_btn::after{content:"Free!"}', // relabel
+    '#wrapper .view_game_page .buy_btn::after{content:"Free!"}', // relabel
     '#wrapper .footer{& a{color:transparent}}', // nested
   ]) assert.deepEqual(rules(css), ['R5'], css);
   assert.deepEqual(rules('#user_tools{display:none}'), ['R2', 'R5']);
@@ -101,7 +101,7 @@ test("R5: never hide or relabel itch's UI; restyling it is fine", () => {
   for (const css of [
     '#wrapper .footer{color:#999;opacity:.8}#wrapper .footer a{color:inherit}',
     '#wrapper .price_value{color:transparent;background-clip:text;background-image:linear-gradient(red,blue)}',
-    '#wrapper .buy_btn::before{content:"";display:none}', // its own pseudo-element
+    '#wrapper .view_game_page .buy_btn::before{content:"";display:none}', // its own pseudo-element
     '#wrapper .game_cell:not(.footer){display:none}#wrapper .footer_x{display:none}',
     '#wrapper .footer{transition:opacity .3s;@starting-style{opacity:0}}@starting-style{#wrapper .footer{opacity:0}}',
   ]) assert.deepEqual(rules(css), [], css);
@@ -393,6 +393,12 @@ test('R18: hover gated in @media (hover:hover), with a focus twin', () => {
   assert.deepEqual(r18('@media (hover:hover){#wrapper a:hover{color:red}}#wrapper a:focus-visible{color:red}'), []);
   assert.deepEqual(r18('@media (any-hover:hover) and (pointer:fine){#wrapper a:hover,#wrapper a:focus{color:red}}'), []);
   assert.deepEqual(r18('@media (hover:hover){#wrapper .card:is(:hover,:focus-within){color:red}}'), []);
+});
+
+test('R13: main-page widgets that devlog posts reuse, unscoped, on project pages only', () => {
+  assert.deepEqual(rules('#wrapper .game_info_panel_widget{color:red}#wrapper .buy_btn,#wrapper a.buy_btn{color:red}'), ['R13', 'R13']);
+  assert.deepEqual(rules('#wrapper .view_game_page .buy_btn{}#wrapper .game_devlog_post_page{& .upload_list_widget{color:red}}'), []);
+  assert.deepEqual(rules('#wrapper .buy_btn{color:red}', 'profile'), []);
 });
 
 test('R12: no numbered ids', () => {

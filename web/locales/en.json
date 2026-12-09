@@ -88,6 +88,8 @@
     "format": "Format",
     "expand": "Expand",
     "themeOpen": "itch theme ›",
+    "narrow": "Phone width (375 px)",
+    "wide": "Full width",
     "editFailed": "Couldn't open that edit link: {{error}}",
     "tidyFailed": "Couldn't load the formatter.",
     "saved": "Saved.",
@@ -181,6 +183,28 @@
     "keysHint": "This link is noted in this browser. If you lose it, or switch computers, get it back in [My keys](/claves).",
     "againLink": "When you change something and save again, itch shows it without pasting anything again.",
     "againPaste": "If you change something, copy the CSS from \"For itch\" again and paste it into itch."
+  },
+  "assistant": {
+    "title": "AI assistant (your own key)",
+    "hint": "Describe the look you want and the AI suggests colours, effects and CSS, already checked by the validator. It uses your own key: it goes straight from your browser to the provider, never through this site, and the provider bills you.",
+    "provider": "Provider",
+    "key": "Your API key",
+    "model": "Model",
+    "remember": "Remember the key in this browser",
+    "request": "What do you want?",
+    "placeholder": "Dark midnight-blue background, gold headings and cards with rounded corners",
+    "go": "Suggest",
+    "working": "Thinking… (round {{step}} of {{max}})",
+    "failed": "Couldn't do it: {{error}}",
+    "outcome": "Effects: {{effects}}. CSS: {{chars}} characters, in {{rounds}} round(s).",
+    "noEffects": "none",
+    "clean": "The validator finds no errors.",
+    "stillErrors_one": "{{count}} validator error is left.",
+    "stillErrors_other": "{{count}} validator errors are left.",
+    "apply": "Apply to the editor",
+    "discard": "Discard",
+    "applied": "Applied: look at the preview.",
+    "undo": "Undo"
   },
   "ideasPanel": {
     "title": "Ideas",
@@ -291,7 +315,7 @@
     "lift_name": "Lifting cards",
     "lift_text": "Each game's cover rises with a shadow on hover (only where there is a mouse) and on keyboard focus (:focus-within), as rule R18 asks. The cover moves, not the card, so it doesn't clash with the scroll effects. Pasted, no link needed.",
     "tilt_name": "Randomly tilted cards",
-    "tilt_text": "Each card leans between −2.5° and 2.5°, a new angle on every load, with the browser's native random(): no service, no link. Chrome/Edge 156+ and Safari 26.2+ (≈56 % of users); elsewhere @supports fails and the cards stay straight.",
+    "tilt_text": "Each card leans between −2.5° and 2.5°, a new angle on every load, with the browser's native random(): no service, no link. Chrome/Edge 156+, Firefox 161+ and Safari 26.2+ (≈76 % of users); elsewhere @supports fails and the cards stay straight.",
     "pagefade_name": "Page transitions",
     "pagefade_text": "@view-transition{navigation:auto}: going between your profile and your games cross-fades instead of flashing. It must be on both pages, and works only within the same subdomain. The preview can't show it: try it on itch.",
     "hoverHint": "Hover over the cards in the preview.",
@@ -512,7 +536,8 @@
         "title": "On this site",
         "paragraphs": [
           "The editor and its tools (CodeMirror and js-beautify) come from this site itself. The preview loads fonts from Google Fonts. The documentation and privacy pages remember your language choice in your browser (localStorage); it never leaves your browser.",
-          "While you type, the editor sends your CSS and the HTML you paste to this site to check them, and they aren't stored. If your CSS has @import, the server requests those addresses (headers only) to see whether they answer with CSS: those sites see the server's IP, not yours."
+          "While you type, the editor sends your CSS and the HTML you paste to this site to check them, and they aren't stored. If your CSS has @import, the server requests those addresses (headers only) to see whether they answer with CSS: those sites see the server's IP, not yours.",
+          "If you use the AI assistant, your browser sends your request, your CSS, the HTML you pasted and your key straight to the provider you pick (Anthropic or OpenAI), under its own privacy policy; this site never sees your key or the answer. The key is kept in your browser (localStorage) only if you tick \"Remember the key\"."
         ]
       }
     ],

@@ -32,7 +32,7 @@ jobs:
     # Smoke check: if itch renames what the served CSS selects, the profile loses its look without an error.
     if: github.event.schedule != '17 * * * *'
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 4
     steps:
       - name: The logged-out profile still has the ids, classes and attributes the served CSS selects, and imports it
         env:
@@ -58,3 +58,47 @@ jobs:
             || missing+=('the @import in style#custom_css')
           if (( ${#missing[@]} )); then echo "Missing: ${missing[*]}"; exit 1; fi
           echo 'All found'
+
+      - name: A project page (HTML5) and its comments still have what the knowledge base's project rules name
+        # R13 (the four page widgets), R22 (the embed's ancestors), §3 (stable ids). The owner's games have no
+        # devlog, so posts aren't checked. One GET per second (crawling rules in .claude/CLAUDE.md).
+        env:
+          GAME: https://mirokshi.itch.io/where-i-am
+        run: |
+          missing=()
+          has() { grep -qE "$2=\"([^\"]* )?$3( [^\"]*)?\"" "$1" || missing+=("$1: $3"); }
+          for page in game comments; do
+            url=$GAME; [[ $page == comments ]] && url=$GAME/comments
+            sleep 1
+            status=$(curl -sS -m 15 --retry 2 --retry-delay 20 -o $page.html -w '%{http_code}' "$url")
+            echo "$url: HTTP $status"
+            test "$status" = 200
+            has $page.html id wrapper
+            has $page.html id inner_column
+            has $page.html id view_game_footer
+          done
+          has game.html id header
+          for c in view_game_page view_html_game_page formatted_description game_info_panel_widget \
+                   game_comments_widget html_embed_widget embed_wrapper game_frame; do
+            has game.html class $c
+          done
+          has comments.html class game_comments_page
+          if (( ${#missing[@]} )); then echo "Missing: ${missing[*]}"; exit 1; fi
+          echo 'All found'
+
+      - name: itch's own stylesheets still have no @layer, the same 13 @keyframes and the #361275 focus ring
+        # R15 (itch's rules are unlayered), R16 (the global names a custom- prefix avoids), R19 (the ring
+        # that is too faint on dark backgrounds). A change here means the knowledge base needs a new look.
+        run: |
+          want='bounce bouncein drop_down heartbeat intro lightbox_intro loader-left loader-right popin popout pulse_opacity scroll_background spin'
+          fail=0
+          for sheet in $(grep -ohE 'https://static\.itch\.io/(user|game)\.css\?[0-9]+' page.html game.html | sort -u); do
+            sleep 1
+            curl -sS -m 15 --retry 2 -o sheet.css "$sheet"
+            names=$(grep -oE '@keyframes [A-Za-z0-9_-]+' sheet.css | sed 's/@keyframes //' | sort -u | tr '\n' ' ' | sed 's/ $//')
+            echo "$sheet: $(wc -c < sheet.css) bytes; @keyframes: $names"
+            if grep -q '@layer' sheet.css; then echo '  now has @layer (R15)'; fail=1; fi
+            if [[ "$names" != "$want" ]]; then echo "  @keyframes changed (R16), expected: $want"; fail=1; fi
+            if ! grep -qi '#361275' sheet.css; then echo '  no #361275 focus ring (R19)'; fail=1; fi
+          done
+          exit $fail

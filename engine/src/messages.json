@@ -48,6 +48,9 @@
   "R12": {
     "numbered": "#{{id}}: numbered ids change from page to page; use a stable one (#wrapper, #inner_column, #profile_header…) or a class"
   },
+  "R13": {
+    "posts": "{{widget}} is also on your devlog posts and /comments, which use this project's CSS: scope the rule with #wrapper .view_game_page to keep it on the main page, or check those pages too"
+  },
   "R14": {
     "outline": "{{prop}}:{{value}} hides the focus ring for keyboard users; restyle it instead (B2)",
     "frozen": "{{prop}} !important: your @keyframes animate {{prop}}, and !important beats animations, so it can freeze them"

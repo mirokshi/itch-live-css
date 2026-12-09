@@ -23,6 +23,8 @@
   box-shadow: 0 6px 24px rgb(0 0 0 / .18);
 }
 .sim iframe { display: block; flex: 1; min-height: 0; min-width: 0; width: 100%; border: 0; transition: opacity .25s ease; }
+.is-narrow { justify-content: center; background: #e5e5e5; }
+.is-narrow iframe { flex: 0 0 375px; max-width: 100%; box-shadow: 0 0 0 1px var(--border); }
 
 /* Theme panel: a look-alike of itch's theme editor (light grey, uppercase groups, label | control
    rows, red buttons). Always light, like itch's, whatever this page's theme. */

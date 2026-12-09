@@ -12,6 +12,7 @@ process.env.ITCH_OWNER_ID = 'owner123';
 const db = new Map();
 let storeDown = false;
 let itchCalls = 0;
+let itchSlow = false;
 let fontCalls = 0;
 const reads = {}; // store key → GETs
 globalThis.fetch = async (url, opts) => {
@@ -29,6 +30,7 @@ globalThis.fetch = async (url, opts) => {
   }
   if (String(url) === 'https://api.itch.io/profile/games') {
     itchCalls++;
+    if (itchSlow) await new Promise((r) => setTimeout(r, 300));
     return Response.json({ games: [{ id: 2660825, published: true, views_count: 1840, downloads_count: 0, published_at: '2024-03-02T10:00:00Z' }] });
   }
   throw new Error(`unexpected fetch: ${url}`);
@@ -49,6 +51,25 @@ test("itch's data goes to the owner's config only", async () => {
   assert.doesNotMatch(await (await get('other123')).text(), /data-game_id/);
   await get('owner123');
   assert.equal(itchCalls, 1); // kept for an hour
+  assert.equal(JSON.parse(db.get('meta:itch')).games[0].id, 2660825); // shared with the other instances
+});
+
+test('past the hour visitors get the last list at once, and itch is asked in the background', async () => {
+  const now = Date.now;
+  Date.now = () => now() + 61 * 60 * 1000;
+  try {
+    itchSlow = true;
+    const t0 = now();
+    assert.match(await (await get('owner123')).text(), /data-game_id="2660825"/);
+    assert.ok(now() - t0 < 200, 'did not wait on itch');
+    assert.equal(itchCalls, 2);
+    await new Promise((r) => setTimeout(r, 400)); // the refresh lands
+    await get('owner123');
+    assert.equal(itchCalls, 2); // fresh again
+  } finally {
+    itchSlow = false;
+    Date.now = now;
+  }
 });
 
 test('configs come from memory, and from the last copy when the store fails', async () => {

@@ -41,7 +41,13 @@ export const ITCH_UI = [
 // containing block or stacking context on one of them traps the game when itch maximizes it.
 export const EMBED_ANCESTORS = ['#wrapper', '#inner_column', '.inner_column', '.view_game_page', '.embed_wrapper'];
 
+// R13: main-page widgets that devlog posts reuse, so a project rule on them styles posts too, and
+// the page widgets that tell the four pages apart [§3: S03-N3, crawlproject-39].
+export const SHARED_WIDGETS = ['.game_info_panel_widget', '.upload_list_widget', '.game_comments_widget', '.buy_btn'];
+export const PAGE_WIDGETS = ['.view_game_page', '.view_html_game_page', '.game_devlog_page', '.game_devlog_post_page', '.game_comments_page'];
+
 export const SOURCES = {
+  SHARED_WIDGETS: { rule: 'R13', facts: ['crawlproject-37', 'S03-N3'] },
   EMBED_ANCESTORS: { rule: 'R22', facts: ['s04-gf-08', 's04-gf-09', 's04-gf-11'] },
   LIMITS: { rule: 'R7', facts: ['live-cap-A1', 'live-cap-A2c', 'live-cap-B1', 'live-cap-B2', 'crawljam-29'] },
   ITCH_UI: { rule: 'R5', facts: ['docs-10', 'docs-11', 'docs-12', 'community-23', 'community-24', 'itchcss-46', 'crawljam-24'] },

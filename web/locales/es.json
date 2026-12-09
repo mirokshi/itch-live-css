@@ -88,6 +88,8 @@
     "format": "Dar formato",
     "expand": "Ampliar",
     "themeOpen": "Tema de itch ›",
+    "narrow": "Ancho de móvil (375 px)",
+    "wide": "Ancho completo",
     "editFailed": "No se pudo abrir ese enlace de edición: {{error}}",
     "tidyFailed": "No se pudo cargar el formateador.",
     "saved": "Guardado.",
@@ -181,6 +183,28 @@
     "keysHint": "Este enlace queda anotado en este navegador. Si lo pierdes, o cambias de equipo, recupéralo en [Mis claves](/claves).",
     "againLink": "Cuando cambies algo y vuelvas a guardar, itch lo mostrará sin pegar nada de nuevo.",
     "againPaste": "Si cambias algo, copia de nuevo el CSS de «Para itch» y pégalo en itch."
+  },
+  "assistant": {
+    "title": "Asistente IA (con tu clave)",
+    "hint": "Describe el aspecto que quieres y la IA te propone colores, efectos y CSS, ya revisados con el validador. Usa tu propia clave: va directa del navegador al proveedor, no pasa por esta web, y el proveedor te cobra a ti.",
+    "provider": "Proveedor",
+    "key": "Tu clave de API",
+    "model": "Modelo",
+    "remember": "Recordar la clave en este navegador",
+    "request": "¿Qué quieres?",
+    "placeholder": "Fondo oscuro azul noche, títulos en dorado y tarjetas con esquinas redondeadas",
+    "go": "Proponer",
+    "working": "Pensando… (vuelta {{step}} de {{max}})",
+    "failed": "No se pudo: {{error}}",
+    "outcome": "Efectos: {{effects}}. CSS: {{chars}} caracteres, en {{rounds}} vuelta(s).",
+    "noEffects": "ninguno",
+    "clean": "El validador no encuentra errores.",
+    "stillErrors_one": "Aún queda {{count}} error del validador.",
+    "stillErrors_other": "Aún quedan {{count}} errores del validador.",
+    "apply": "Aplicar al editor",
+    "discard": "Descartar",
+    "applied": "Aplicado: mira la vista previa.",
+    "undo": "Deshacer"
   },
   "ideasPanel": {
     "title": "Ideas",
@@ -291,7 +315,7 @@
     "lift_name": "Tarjetas que se elevan",
     "lift_text": "La portada de cada juego sube con sombra al pasar el ratón (solo donde hay ratón) y también al llegar con el teclado (:focus-within), como pide la regla R18. Se mueve la portada, no la tarjeta, para no chocar con los efectos de scroll. Se pega sin enlace.",
     "tilt_name": "Tarjetas inclinadas al azar",
-    "tilt_text": "Cada tarjeta se inclina entre −2,5° y 2,5°, un ángulo distinto en cada carga, con random() nativo del navegador: sin servicio ni enlace. Chrome/Edge 156+ y Safari 26.2+ (≈56 % de usuarios); en los demás, @supports falla y las tarjetas quedan rectas.",
+    "tilt_text": "Cada tarjeta se inclina entre −2,5° y 2,5°, un ángulo distinto en cada carga, con random() nativo del navegador: sin servicio ni enlace. Chrome/Edge 156+, Firefox 161+ y Safari 26.2+ (≈76 % de usuarios); en los demás, @supports falla y las tarjetas quedan rectas.",
     "pagefade_name": "Transición entre páginas",
     "pagefade_text": "@view-transition{navigation:auto}: al navegar entre tu perfil y tus juegos, la página se funde en vez de parpadear. Tiene que estar en las dos páginas, y solo funciona dentro del mismo subdominio. En la vista previa no se ve: pruébalo en itch.",
     "hoverHint": "Pasa el ratón por las tarjetas de la vista previa.",
@@ -402,6 +426,9 @@
     },
     "R12": {
       "numbered": "#{{id}}: los ids con números cambian de una página a otra; usa uno estable (#wrapper, #inner_column, #profile_header…) o una clase"
+    },
+    "R13": {
+      "posts": "{{widget}} también está en tus posts de devlog y en /comments, que usan el CSS de este proyecto: limita la regla con #wrapper .view_game_page para dejarla en la página principal, o revisa también esas páginas"
     },
     "R14": {
       "outline": "{{prop}}:{{value}} oculta el anillo de foco a quien usa el teclado; cámbiale el estilo en lugar de quitarlo (B2)",
@@ -608,7 +635,8 @@
         "title": "En esta web",
         "paragraphs": [
           "El editor y sus herramientas (CodeMirror y js-beautify) vienen de esta misma web. La vista previa carga fuentes de Google Fonts. Las páginas de documentación y privacidad recuerdan en tu navegador (localStorage) el idioma que eliges; no sale de tu navegador.",
-          "Mientras escribes, el editor envía tu CSS y el HTML que pegues a esta web para revisarlos, y no se guardan. Si tu CSS tiene @import, el servidor pide esas direcciones (solo las cabeceras) para ver si responden con CSS: esos sitios ven la IP del servidor, no la tuya."
+          "Mientras escribes, el editor envía tu CSS y el HTML que pegues a esta web para revisarlos, y no se guardan. Si tu CSS tiene @import, el servidor pide esas direcciones (solo las cabeceras) para ver si responden con CSS: esos sitios ven la IP del servidor, no la tuya.",
+          "Si usas el asistente IA, tu navegador envía tu petición, tu CSS, el HTML que pegaste y tu clave directamente al proveedor que elijas (Anthropic u OpenAI), según su propia política de privacidad; esta web no ve tu clave ni lo que te responde. La clave solo se guarda en tu navegador (localStorage) si marcas «Recordar la clave»."
         ]
       }
     ],
