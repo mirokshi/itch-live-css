@@ -27,7 +27,6 @@
 
 ## Tools
 
-- MCP server: `https://itch-live-css-web.vercel.app/api/mcp` (streamable HTTP, no auth) or `node web/bin/mcp.js` (stdio) from a clone. Tools: `get_rules`, `page_map`, `list_effects`, `validate_css`, `measure_css`, `save_config` (remote only)
 - [AGENTS.md](AGENTS.md): how an AI agent should write itch CSS with this repo, step by step
 - [Skill](skills/itch-custom-css/SKILL.md): the same steps as a Claude Code / Agent Skills skill
 

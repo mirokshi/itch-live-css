@@ -9,7 +9,7 @@ Guidance for Claude Code in this repository.
 1. An AI-ready **knowledge base** on itch custom CSS (`knowledge/`). **Done** 2026-10-14; checked with live probes on 2026-10-16 (only jam fields still open).
 2. An open-source **engine** (`engine/`, not published to npm; the web uses it): config → CSS, plugins with option schemas, a validator whose rules map to the knowledge base's R1–R24, two outputs (pasted / served).
 3. + 4. **One web app on Vercel** (decided 2026-10-24): you build your CSS, preview it on mock pages and take it to itch, pasted when it fits or as a link to `@import`. New Vercel project from this repo, configs by id in Upstash Redis, a secret edit link instead of accounts, it covers profile, project and devlog, and since 2026-11-24 jams too (always pasted: `@import` never loads there).
-5. **Framework adapters** (Tailwind v3.4, Bootstrap's CSS, Animate.css) and **AI integration** (llms.txt, an MCP server, a bring-your-own-key assistant in the configurator).
+5. **Framework adapters** (Tailwind v3.4, Bootstrap's CSS, Animate.css) and **AI integration** (llms.txt, AGENTS.md, a skill). An MCP server and a bring-your-own-key assistant were built on 2026-12-09 and dropped at the owner's request on 2026-12-20.
 
 **Status (2026-10-16): phase 0.** Live probe Runs 1 (draft project), 2 (profile), 3 (devlog post; the jam part is not done) and 4 (size caps, without the jam part) are done; their results are in `knowledge/evidence/live-probes/` and the knowledge base is retagged. Nothing is published. A local git repo exists (branch `main`, first commit 2026-10-16) with no remote yet: commit or push only when the owner asks. The current next step and the open tasks are in `HANDOFF.md` (local, git-ignored). Read it first when it exists.
 
@@ -31,7 +31,7 @@ These effects are the first example plugins. Treat that repo as **read-only** fr
 
 ```
 llms.txt                     llms.txt index for AIs
-AGENTS.md                    (2026-12-09) how an AI agent writes itch CSS with this repo or the MCP server, and how to work on the repo
+AGENTS.md                    (2026-12-09) how an AI agent writes itch CSS with this repo, and how to work on the repo
 skills/itch-custom-css/      (2026-12-09) a Claude Code / Agent Skills skill: load the knowledge, follow §0, validate, measure, paste
 llms-full.txt                GENERATED: main file + all sections (rebuild after edits, see below)
 knowledge/
@@ -79,11 +79,7 @@ web/                         the Vercel web app (deployed 2026-10-24; React + Vi
                              src/pages/Editor.jsx = the configurator (CodeMirror 6 editors with the validator's marks,
                              a page-type switch profile | project | devlog | jam saved with the config (plus an "HTML5 game" box, html5, for R20), an itch-like theme panel
                              (rows by data-only="profile project jam" lists, app.css; a jam's generated theme in src/preview.js),
-                             default-theme mocks public/preview*.html, preview-jam.html since 2026-11-24, in a script-less sandboxed iframe, with a 375 px phone-width toggle); src/Assistant.jsx + src/assistant.js (2026-12-09) = the
-                             bring-your-own-key AI assistant: the browser calls Anthropic or OpenAI straight away with the user's
-                             key (memory, or localStorage if they tick remember), the model answers a config {summary, accent,
-                             effects, css} by JSON schema, its context comes from /api/mcp (rules, page map, effects), the CSS loops
-                             through /api/validate up to 3 rounds, then the user applies it (or undoes it); src/export.js =
+                             default-theme mocks public/preview*.html, preview-jam.html since 2026-11-24, in a script-less sandboxed iframe, with a 375 px phone-width toggle); src/export.js =
                              what to take to itch: the user's CSS minified to paste (profile ≤ 5,120 bytes, game page and devlog
                              always, jam always with a warning past the 20,410 characters known to save), else the @import link (bigger profile CSS, or any per-visit effect); saving is optional
                              when pasting; the effects panel opens only from the ideas pages (/?idea=<key>); docs and privacy (locales/) stay in step with the knowledge base by hand; ideas pages: /ideas and /ideas/<key> (routes/idea.jsx);
@@ -98,10 +94,7 @@ web/                         the Vercel web app (deployed 2026-10-24; React + Vi
                              never waits for itch while a copy under 3 h exists, the copy shared through the store as meta:itch;
                              Vercel Hobby only has daily crons, so watch.yml's hourly request keeps it warm); Google Fonts @imports inlined as
                              @font-face by lib/googlefonts.js; env PAUSED=1 stops serving and saving, BLOCKED_IDS=a,b stops ids),
-                             mcp = the MCP server (2026-12-09; lib/mcp.js, JSON-RPC over stateless streamable HTTP, CORS open; tools get_rules,
-                             page_map, list_effects, validate_css, measure_css, save_config; bin/mcp.js = the same over stdio,
-                             without save_config; lib/knowledge.js reads §0 and §3 of the main file; tested by test/mcp.test.js),
-                             validate = lib/validate.js problemsFor(), shared with mcp: engine validate() on the editor's CSS + rule titles read from §0, plus engine
+                             validate = lib/validate.js problemsFor(): engine validate() on the editor's CSS + rule titles read from §0 (lib/knowledge.js), plus engine
                              checkImports() over lib/imports.js (R10: each @import's status and type; https on 443 to
                              public IPs only, checked at connect time, headers only, 4 per call, 3 s, cached 10 min; requests that go
                              out capped at 20 a minute per caller (x-real-ip) and 120 per instance, in memory) and, given the

@@ -184,28 +184,6 @@
     "againLink": "Cuando cambies algo y vuelvas a guardar, itch lo mostrará sin pegar nada de nuevo.",
     "againPaste": "Si cambias algo, copia de nuevo el CSS de «Para itch» y pégalo en itch."
   },
-  "assistant": {
-    "title": "Asistente IA (con tu clave)",
-    "hint": "Describe el aspecto que quieres y la IA te propone colores, efectos y CSS, ya revisados con el validador. Usa tu propia clave: va directa del navegador al proveedor, no pasa por esta web, y el proveedor te cobra a ti.",
-    "provider": "Proveedor",
-    "key": "Tu clave de API",
-    "model": "Modelo",
-    "remember": "Recordar la clave en este navegador",
-    "request": "¿Qué quieres?",
-    "placeholder": "Fondo oscuro azul noche, títulos en dorado y tarjetas con esquinas redondeadas",
-    "go": "Proponer",
-    "working": "Pensando… (vuelta {{step}} de {{max}})",
-    "failed": "No se pudo: {{error}}",
-    "outcome": "Efectos: {{effects}}. CSS: {{chars}} caracteres, en {{rounds}} vuelta(s).",
-    "noEffects": "ninguno",
-    "clean": "El validador no encuentra errores.",
-    "stillErrors_one": "Aún queda {{count}} error del validador.",
-    "stillErrors_other": "Aún quedan {{count}} errores del validador.",
-    "apply": "Aplicar al editor",
-    "discard": "Descartar",
-    "applied": "Aplicado: mira la vista previa.",
-    "undo": "Deshacer"
-  },
   "ideasPanel": {
     "title": "Ideas",
     "close": "Cerrar las ideas",
@@ -635,8 +613,7 @@
         "title": "En esta web",
         "paragraphs": [
           "El editor y sus herramientas (CodeMirror y js-beautify) vienen de esta misma web. La vista previa carga fuentes de Google Fonts. Las páginas de documentación y privacidad recuerdan en tu navegador (localStorage) el idioma que eliges; no sale de tu navegador.",
-          "Mientras escribes, el editor envía tu CSS y el HTML que pegues a esta web para revisarlos, y no se guardan. Si tu CSS tiene @import, el servidor pide esas direcciones (solo las cabeceras) para ver si responden con CSS: esos sitios ven la IP del servidor, no la tuya.",
-          "Si usas el asistente IA, tu navegador envía tu petición, tu CSS, el HTML que pegaste y tu clave directamente al proveedor que elijas (Anthropic u OpenAI), según su propia política de privacidad; esta web no ve tu clave ni lo que te responde. La clave solo se guarda en tu navegador (localStorage) si marcas «Recordar la clave»."
+          "Mientras escribes, el editor envía tu CSS y el HTML que pegues a esta web para revisarlos, y no se guardan. Si tu CSS tiene @import, el servidor pide esas direcciones (solo las cabeceras) para ver si responden con CSS: esos sitios ven la IP del servidor, no la tuya."
         ]
       }
     ],

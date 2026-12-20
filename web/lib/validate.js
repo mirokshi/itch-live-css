@@ -1,4 +1,4 @@
-// The checks /api/validate and the MCP server's validate_css run: the engine's validator on the user's
+// The checks /api/validate runs: the engine's validator on the user's
 // CSS, as served through the link (so the profile size cap doesn't apply), plus whether each @import
 // answers 2xx text/css and, with the user's HTML, what itch strips from it (R11) and whether the page
 // shows exactly one h1 (R20; banner: the theme has one, html5: the project's game is HTML5).

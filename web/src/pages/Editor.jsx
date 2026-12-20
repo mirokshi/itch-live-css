@@ -23,8 +23,6 @@ import { IDEA_PAGES, TOGGLES } from '../ideas.js';
 import * as keychain from '../keychain.js';
 import { applyTheme, itchSanitize, PAGES, THEME_COLOURS, THEME_DEFAULTS } from '../preview.js';
 import { ThemePanel } from '../ThemePanel.jsx';
-import { Assistant } from '../Assistant.jsx';
-import { CHOOSABLE } from '../assistant.js';
 
 // the first texts of the effects are the user's to change, so they don't follow later language switches
 const ideasDefaults = (t) => ({
@@ -142,17 +140,6 @@ export function Editor() {
     showcase: showcase.on ? { url: showcase.url.trim(), name: showcase.name } : null,
   };
   const out = exportFor(config);
-  // the assistant's answer into the editor: accent, effects (its list replaces the current one) and CSS; → undo
-  const applyAssistant = (answer) => {
-    const before = { ideas, css };
-    setIdeas((i) => ({ ...i, accent: answer.accent, ...Object.fromEntries(CHOOSABLE.map((k) => [IDEA_FIELDS[k], answer.effects.includes(k)])) }));
-    setCss(answer.css);
-    if (answer.effects.length) setIdeasOpen(true);
-    return () => {
-      setIdeas(before.ideas);
-      setCss(before.css);
-    };
-  };
   const num = (n) => n.toLocaleString(i18n.language);
   // the validator's problems in the viewer's language: rule titles and messages by id
   const shownLint = useMemo(() => lint?.problems
@@ -399,11 +386,6 @@ export function Editor() {
             <Hint><Inline text={t('editor.htmlHint')} /></Hint>
             {tools('html')}
             <CodeEditor lang="html" label={t(`pages.${page}.html`)} value={html} onChange={setHtml} viewRef={views.html} />
-          </Section>
-
-          <Section title={t('assistant.title')}>
-            <Assistant page={page} css={css} html={html} accent={ideas.accent}
-              effects={CHOOSABLE.filter((k) => config[k])} apply={applyAssistant} />
           </Section>
 
           {/* nothing to take to itch yet (no CSS, no effects): no card */}

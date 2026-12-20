@@ -32,8 +32,8 @@ async function owned(request) {
 // PAUSED=1 (Vercel env var, see api/css.js) also stops saving
 export const paused = () => process.env.PAUSED && json({ error: 'saving is paused for now' }, 503);
 
-// A new saved config from an untrusted form (also the MCP server's save_config). Throws BadRequest.
-export async function create(origin, raw) {
+// A new saved config from an untrusted form. Throws BadRequest.
+async function create(origin, raw) {
   const form = check(raw);
   let id;
   do id = randomBytes(6).toString('base64url'); while (await store.get(id));
