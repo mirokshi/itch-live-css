@@ -34,3 +34,4 @@ web/dist/
 web/dist-ssr/
 web/build/
 web/.react-router/
+secret.txt
